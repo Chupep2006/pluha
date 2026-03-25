@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Личный кабинет | Театр Харита</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #121212 100%);
+            font-family: 'Open Sans', sans-serif;
+            color: #F5E6D3;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-bottom: 1px solid rgba(183, 140, 75, 0.2);
+        }
+
+        .logo h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            color: #F5E6D3;
+            letter-spacing: 1px;
+        }
+
+        .logo p {
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            color: #B78C4B;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #F5E6D3;
+            text-decoration: none;
+            position: relative;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #B78C4B;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #B78C4B;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .user-name {
+            color: #B78C4B;
+            font-weight: 600;
+            background: rgba(183, 140, 75, 0.1);
+            padding: 5px 15px;
+            border-radius: 30px;
+        }
+
+        .logout-btn {
+            color: #ff6b6b !important;
+        }
+
+        /* Main content */
+        .main-content {
+            padding: 40px 0;
+        }
+
+        /* Welcome section */
+        .welcome-section {
+            background: linear-gradient(135deg, rgba(183, 140, 75, 0.12) 0%, rgba(183, 140, 75, 0.03) 100%);
+            padding: 40px;
+            border-radius: 24px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(183, 140, 75, 0.25);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(2px);
+        }
+
+        .welcome-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #B78C4B, #B78C4B, transparent);
+        }
+
+        .welcome-section h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.7rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .welcome-section p {
+            color: #B78C4B;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* Stats grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .stat-card {
+            background: rgba(29, 29, 29, 0.9);
+            padding: 28px 20px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(183, 140, 75, 0.15);
+            backdrop-filter: blur(4px);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px rgba(183, 140, 75, 0.12);
+            border-color: rgba(183, 140, 75, 0.4);
+            background: #1f1f1f;
+        }
+
+        .stat-icon {
+            font-size: 2.6rem;
+            color: #B78C4B;
+            margin-bottom: 15px;
+        }
+
+        .stat-number {
+            font-size: 2.6rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            color: #F5E6D3;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: #B78C4B;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 500;
+        }
+
+        /* Profile and tickets layout */
+        .profile-section {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .profile-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Profile card */
+        .profile-card {
+            background: #1D1D1D;
+            border-radius: 24px;
+            padding: 32px 24px;
+            border: 1px solid rgba(183, 140, 75, 0.18);
+            height: fit-content;
+            transition: all 0.2s;
+        }
+
+        .profile-avatar {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .avatar-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(145deg, #B78C4B, #8B5A2B);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.2rem;
+            color: #121212;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .profile-name {
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.9rem;
+            margin: 20px 0 5px;
+            font-weight: 600;
+        }
+
+        .profile-email {
+            text-align: center;
+            color: #B78C4B;
+            margin-bottom: 28px;
+            word-break: break-all;
+        }
+
+        .profile-info {
+            border-top: 1px solid rgba(183, 140, 75, 0.25);
+            padding-top: 22px;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(183, 140, 75, 0.1);
+        }
+
+        .info-label {
+            color: #B78C4B;
+            font-weight: 500;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .info-value {
+            color: #F5E6D3;
+            font-weight: 400;
+        }
+
+        .edit-profile-btn {
+            width: 100%;
+            margin-top: 28px;
+            padding: 12px;
+            background: transparent;
+            border: 1.5px solid #B78C4B;
+            color: #F5E6D3;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Open Sans', sans-serif;
+            font-weight: 600;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .edit-profile-btn:hover {
+            background: #B78C4B;
+            color: #121212;
+            border-color: #B78C4B;
+        }
+
+        /* Tickets section */
+        .tickets-section {
+            background: #1D1D1D;
+            border-radius: 24px;
+            padding: 32px;
+            border: 1px solid rgba(183, 140, 75, 0.18);
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.9rem;
+            margin-bottom: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-weight: 600;
+        }
+
+        .ticket-tabs {
+            display: flex;
+            gap: 12px;
+        }
+
+        .tab-btn {
+            padding: 8px 22px;
+            background: transparent;
+            border: 1px solid rgba(183, 140, 75, 0.4);
+            color: #F5E6D3;
+            cursor: pointer;
+            transition: all 0.25s;
+            font-family: 'Open Sans', sans-serif;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+
+        .tab-btn.active {
+            background: #B78C4B;
+            color: #121212;
+            border-color: #B78C4B;
+            font-weight: 600;
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: rgba(183, 140, 75, 0.2);
+            border-color: #B78C4B;
+        }
+
+        .tickets-list {
+            margin-top: 20px;
+        }
+
+        .ticket-card {
+            background: #121212;
+            margin-bottom: 20px;
+            padding: 22px;
+            border-radius: 20px;
+            border-left: 4px solid #B78C4B;
+            transition: all 0.25s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .ticket-card:hover {
+            transform: translateX(6px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            background: #181818;
+        }
+
+        .ticket-info {
+            flex: 2;
+            min-width: 220px;
+        }
+
+        .ticket-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .ticket-details {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin: 12px 0;
+            font-size: 0.9rem;
+        }
+
+        .ticket-detail {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #B78C4B;
+        }
+
+        .ticket-detail i {
+            width: 18px;
+        }
+
+        .ticket-seat {
+            background: rgba(183, 140, 75, 0.12);
+            padding: 6px 16px;
+            border-radius: 30px;
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .ticket-price {
+            font-size: 1.7rem;
+            color: #B78C4B;
+            font-weight: bold;
+            font-family: 'Cormorant Garamond', serif;
+            min-width: 100px;
+            text-align: right;
+        }
+
+        .ticket-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-qr, .btn-download {
+            padding: 10px 16px;
+            background: transparent;
+            border: 1px solid #B78C4B;
+            color: #F5E6D3;
+            cursor: pointer;
+            transition: all 0.25s;
+            font-size: 0.9rem;
+            border-radius: 40px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-qr:hover, .btn-download:hover {
+            background: #B78C4B;
+            color: #121212;
+        }
+
+        .ticket-status {
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .status-upcoming {
+            background: rgba(183, 140, 75, 0.2);
+            color: #e4b363;
+        }
+
+        .status-past {
+            background: rgba(120, 120, 120, 0.25);
+            color: #9a9a9a;
+        }
+
+        .empty-tickets {
+            text-align: center;
+            padding: 60px 20px;
+            color: #888;
+        }
+
+        .empty-tickets i {
+            font-size: 3.5rem;
+            margin-bottom: 18px;
+            opacity: 0.6;
+        }
+
+        .empty-tickets a {
+            color: #B78C4B;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px dashed #B78C4B;
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(6px);
+            animation: fadeIn 0.25s ease;
+        }
+
+        .modal-content {
+            background: #1D1D1D;
+            margin: 8% auto;
+            padding: 32px;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 28px;
+            border: 1px solid #B78C4B;
+            position: relative;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5);
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 22px;
+            top: 18px;
+            font-size: 32px;
+            cursor: pointer;
+            color: #B78C4B;
+            transition: 0.2s;
+        }
+
+        .close-modal:hover {
+            color: #ffaa55;
+        }
+
+        .modal h2 {
+            font-family: 'Cormorant Garamond', serif;
+            margin-bottom: 24px;
+            font-size: 1.9rem;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #B78C4B;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            background: #121212;
+            border: 1px solid rgba(183, 140, 75, 0.4);
+            color: #F5E6D3;
+            font-family: 'Open Sans', sans-serif;
+            border-radius: 40px;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #B78C4B;
+            box-shadow: 0 0 0 2px rgba(183, 140, 75, 0.2);
+        }
+
+        .save-btn {
+            width: 100%;
+            padding: 12px;
+            background: #B78C4B;
+            border: none;
+            color: #121212;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 40px;
+            transition: 0.2s;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .save-btn:hover {
+            background: #dba455;
+            transform: scale(0.98);
+        }
+
+        #qrCode {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+            background: white;
+            padding: 15px;
+            border-radius: 20px;
+            background: #f5efe7;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 680px) {
+            .navbar {
+                flex-direction: column;
+                text-align: center;
+            }
+            .nav-links {
+                justify-content: center;
+            }
+            .ticket-card {
+                flex-direction: column;
+                text-align: center;
+                align-items: stretch;
+            }
+            .ticket-details {
+                justify-content: center;
+            }
+            .ticket-price {
+                text-align: center;
+            }
+            .ticket-actions {
+                justify-content: center;
+            }
+            .welcome-section h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <nav class="navbar">
+        <div class="logo">
+            <h1>Харита</h1>
+            <p>театр оперы и балета</p>
+        </div>
+        <div class="nav-links">
+            <a href="#">Главная</a>
+            <a href="#">Афиша</a>
+            <a href="#">Репертуар</a>
+            <a href="#">Личный кабинет</a>
+            <span class="user-name">Екатерина Волкова</span>
+            <a href="#" class="logout-btn">Выход</a>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <!-- Приветствие -->
+        <div class="welcome-section">
+            <h1>Добро пожаловать, Екатерина!</h1>
+            <p>Рады видеть вас в театре Харита</p>
+        </div>
+
+        <!-- Статистика (демо-данные) -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-ticket-alt"></i></div>
+                <div class="stat-number">3</div>
+                <div class="stat-label">Всего билетов</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                <div class="stat-number">2</div>
+                <div class="stat-label">Предстоящих</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-history"></i></div>
+                <div class="stat-number">1</div>
+                <div class="stat-label">Посещено</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-ruble-sign"></i></div>
+                <div class="stat-number">7 800</div>
+                <div class="stat-label">Потрачено ₽</div>
+            </div>
+        </div>
+
+        <!-- Профиль и билеты -->
+        <div class="profile-section">
+            <!-- Карточка профиля (статическая) -->
+            <div class="profile-card">
+                <div class="profile-avatar">
+                    <div class="avatar-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+                <h3 class="profile-name">Екатерина Волкова</h3>
+                <p class="profile-email">katya.volkova@example.com</p>
+                <div class="profile-info">
+                    <div class="info-item">
+                        <span class="info-label"><i class="fas fa-phone-alt"></i> Телефон</span>
+                        <span class="info-value">+7 (912) 345-67-89</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label"><i class="fas fa-calendar-alt"></i> Дата регистрации</span>
+                        <span class="info-value">15.09.2024</span>
+                    </div>
+                </div>
+                <button class="edit-profile-btn" onclick="openEditModal()">
+                    <i class="fas fa-user-edit"></i> Редактировать профиль
+                </button>
+            </div>
+
+            <!-- Билеты (статические демо-данные) -->
+            <div class="tickets-section">
+                <div class="section-title">
+                    <span>Мои билеты</span>
+                    <div class="ticket-tabs">
+                        <button class="tab-btn active" onclick="filterTickets('all', event)">Все</button>
+                        <button class="tab-btn" onclick="filterTickets('upcoming', event)">Предстоящие</button>
+                        <button class="tab-btn" onclick="filterTickets('past', event)">Прошедшие</button>
+                    </div>
+                </div>
+
+                <div class="tickets-list" id="ticketsList">
+                    <!-- Билет 1 - предстоящий -->
+                    <div class="ticket-card" data-status="upcoming">
+                        <div class="ticket-info">
+                            <h4 class="ticket-title">Лебединое озеро</h4>
+                            <div class="ticket-details">
+                                <span class="ticket-detail"><i class="fas fa-calendar"></i> 25.12.2024</span>
+                                <span class="ticket-detail"><i class="fas fa-clock"></i> 19:00</span>
+                                <span class="ticket-detail"><i class="fas fa-mask"></i> Балет</span>
+                            </div>
+                            <div class="ticket-seat"><i class="fas fa-chair"></i> Партер • Ряд 5 • Место 12</div>
+                            <div class="ticket-status status-upcoming">⭐ Предстоящий спектакль</div>
+                        </div>
+                        <div class="ticket-price">2 500 ₽</div>
+                        <div class="ticket-actions">
+                            <button class="btn-qr" onclick="showQR('ticket_1')"><i class="fas fa-qrcode"></i> QR</button>
+                            <button class="btn-download" onclick="downloadTicketDemo()"><i class="fas fa-download"></i></button>
+                        </div>
+                    </div>
+                    <!-- Билет 2 - предстоящий -->
+                    <div class="ticket-card" data-status="upcoming">
+                        <div class="ticket-info">
+                            <h4 class="ticket-title">Щелкунчик</h4>
+                            <div class="ticket-details">
+                                <span class="ticket-detail"><i class="fas fa-calendar"></i> 28.12.2024</span>
+                                <span class="ticket-detail"><i class="fas fa-clock"></i> 18:30</span>
+                                <span class="ticket-detail"><i class="fas fa-mask"></i> Балет</span>
+                            </div>
+                            <div class="ticket-seat"><i class="fas fa-chair"></i> Ложа • Ряд 3 • Место 7</div>
+                            <div class="ticket-status status-upcoming">🎄 Предстоящий спектакль</div>
+                        </div>
+                        <div class="ticket-price">3 500 ₽</div>
+                        <div class="ticket-actions">
+                            <button class="btn-qr" onclick="showQR('ticket_2')"><i class="fas fa-qrcode"></i> QR</button>
+                            <button class="btn-download" onclick="downloadTicketDemo()"><i class="fas fa-download"></i></button>
+                        </div>
+                    </div>
+                    <!-- Билет 3 - прошедший -->
+                    <div class="ticket-card" data-status="past">
+                        <div class="ticket-info">
+                            <h4 class="ticket-title">Травиата</h4>
+                            <div class="ticket-details">
+                                <span class="ticket-detail"><i class="fas fa-calendar"></i> 10.11.2024</span>
+                                <span class="ticket-detail"><i class="fas fa-clock"></i> 19:00</span>
+                                <span class="ticket-detail"><i class="fas fa-mask"></i> Опера</span>
+                            </div>
+                            <div class="ticket-seat"><i class="fas fa-chair"></i> Бельэтаж • Ряд 8 • Место 24</div>
+                            <div class="ticket-status status-past">✓ Состоявшийся спектакль</div>
+                        </div>
+                        <div class="ticket-price">1 800 ₽</div>
+                        <div class="ticket-actions">
+                            <button class="btn-qr" onclick="showQR('ticket_3')"><i class="fas fa-qrcode"></i> QR</button>
+                            <button class="btn-download" onclick="downloadTicketDemo()"><i class="fas fa-download"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно редактирования профиля -->
+<div id="editModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeEditModal()">&times;</span>
+        <h2>Редактирование профиля</h2>
+        <form id="editProfileForm">
+            <div class="form-group">
+                <label>Имя</label>
+                <input type="text" id="editName" value="Екатерина Волкова">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="editEmail" value="katya.volkova@example.com">
+            </div>
+            <div class="form-group">
+                <label>Телефон</label>
+                <input type="tel" id="editPhone" value="+7 (912) 345-67-89">
+            </div>
+            <button type="submit" class="save-btn">Сохранить изменения</button>
+        </form>
+    </div>
+</div>
+
+<!-- Модальное окно QR-кода -->
+<div id="qrModal" class="modal">
+    <div class="modal-content" style="text-align: center;">
+        <span class="close-modal" onclick="closeQRModal()">&times;</span>
+        <h2>Электронный билет</h2>
+        <div id="qrCode" style="margin: 20px 0;"></div>
+        <p style="color: #B78C4B; margin-top: 8px;">Покажите этот QR-код на входе</p>
+        <button class="btn-download" onclick="downloadQRAsImage()" style="margin-top: 20px; background:#B78C4B; color:#121212;"><i class="fas fa-save"></i> Скачать билет</button>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs2-fix/dist/qrcode.min.js"></script>
+<script>
+    let currentQR = null;
+    let currentTicketLabel = 'ticket';
+
+    // Фильтрация билетов
+    function filterTickets(status, evt) {
+        const tickets = document.querySelectorAll('.ticket-card');
+        const tabs = document.querySelectorAll('.tab-btn');
+        tabs.forEach(tab => tab.classList.remove('active'));
+        if (evt && evt.currentTarget) evt.currentTarget.classList.add('active');
+        
+        tickets.forEach(ticket => {
+            if (status === 'all') {
+                ticket.style.display = 'flex';
+            } else if (status === 'upcoming' && ticket.dataset.status === 'upcoming') {
+                ticket.style.display = 'flex';
+            } else if (status === 'past' && ticket.dataset.status === 'past') {
+                ticket.style.display = 'flex';
+            } else {
+                ticket.style.display = 'none';
+            }
+        });
+    }
+
+    // Модальные окна профиля
+    function openEditModal() {
+        document.getElementById('editModal').style.display = 'block';
+    }
+    function closeEditModal() {
+        document.getElementById('editModal').style.display = 'none';
+    }
+
+    // QR код
+    function showQR(ticketId) {
+        currentTicketLabel = ticketId;
+        const modal = document.getElementById('qrModal');
+        modal.style.display = 'block';
+        const qrContainer = document.getElementById('qrCode');
+        qrContainer.innerHTML = '';
+        // Уникальные данные билета (симуляция)
+        const ticketData = `ХАРИТА_БИЛЕТ_${ticketId}_${Date.now()}`;
+        try {
+            currentQR = new QRCode(qrContainer, {
+                text: ticketData,
+                width: 220,
+                height: 220,
+                colorDark: "#B78C4B",
+                colorLight: "#FEF3E4",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+        } catch(e) {
+            qrContainer.innerHTML = '<p style="color:#B78C4B;">QR-код временно недоступен</p>';
+        }
+    }
+
+    function closeQRModal() {
+        document.getElementById('qrModal').style.display = 'none';
+        if (currentQR) {
+            try { currentQR.clear(); } catch(e) {}
+            currentQR = null;
+        }
+    }
+
+    function downloadQRAsImage() {
+        const canvas = document.querySelector('#qrCode canvas');
+        if (canvas) {
+            const link = document.createElement('a');
+            link.download = `ticket_${currentTicketLabel}.png`;
+            link.href = canvas.toDataURL();
+            link.click();
+        } else {
+            alert('QR-код еще не сгенерирован, попробуйте снова.');
+        }
+    }
+
+    function downloadTicketDemo() {
+        alert('✨ Функция скачивания билета в формате PDF будет доступна в ближайшее время. Спасибо, что выбираете театр Харита!');
+    }
+
+    // Редактирование профиля (имитация обновления UI)
+    document.getElementById('editProfileForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const newName = document.getElementById('editName').value;
+        const newEmail = document.getElementById('editEmail').value;
+        const newPhone = document.getElementById('editPhone').value;
+        
+        document.querySelector('.profile-name').textContent = newName;
+        document.querySelector('.profile-email').textContent = newEmail;
+        const phoneSpan = document.querySelector('.info-item:first-child .info-value');
+        if (phoneSpan) phoneSpan.textContent = newPhone;
+        
+        // также обновляем приветствие
+        const greetingName = newName.split(' ')[0];
+        document.querySelector('.welcome-section h1').innerHTML = `Добро пожаловать, ${greetingName || newName}!`;
+        
+        alert('Данные профиля успешно обновлены!');
+        closeEditModal();
+    });
+
+    // Закрытие модалок по клику вне
+    window.onclick = function(event) {
+        const editModal = document.getElementById('editModal');
+        const qrModal = document.getElementById('qrModal');
+        if (event.target === editModal) closeEditModal();
+        if (event.target === qrModal) closeQRModal();
+    }
+
+    // Анимация появления
+    document.addEventListener('DOMContentLoaded', function() {
+        const cards = document.querySelectorAll('.stat-card, .profile-card, .tickets-section');
+        cards.forEach((card, idx) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(18px)';
+            setTimeout(() => {
+                card.style.transition = 'opacity 0.5s ease, transform 0.4s ease';
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, idx * 80);
+        });
+    });
+</script>
+</body>
+</html>
